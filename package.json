@@ -1,0 +1,36 @@
+{
+  "name": "js-api-ui-testing-example",
+  "version": "1.0.0",
+  "description": "Praktyczny przykład nauki JavaScript z testami API i UI.",
+  "type": "module",
+  "main": "src/api/server.js",
+  "scripts": {
+    "start": "node src/api/server.js",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "test:api": "vitest run tests/api.test.js",
+    "test:ui": "vitest run tests/ui.test.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kjoojik/js.git"
+  },
+  "keywords": [
+    "javascript",
+    "api",
+    "ui",
+    "testing"
+  ],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kjoojik/js/issues"
+  },
+  "homepage": "https://github.com/kjoojik/js#readme",
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/user-event": "^14.6.1",
+    "jsdom": "^29.1.1",
+    "vitest": "^4.1.7"
+  }
+}

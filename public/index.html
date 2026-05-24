@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JavaScript: API + UI + testy</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <main class="container" data-app>
+      <h1>Lista zadan</h1>
+      <p>
+        Ten widok jest napisany w czystym JavaScript. UI pobiera dane z API,
+        wysyla nowe zadania i odswieza liste.
+      </p>
+
+      <form class="card" data-task-form>
+        <label for="task-title">Nowe zadanie</label>
+        <div class="form-row">
+          <input
+            id="task-title"
+            name="title"
+            type="text"
+            data-task-title
+            placeholder="Np. Napisac pierwszy test"
+          />
+          <button type="submit">Dodaj</button>
+        </div>
+      </form>
+
+      <p class="status" data-status>Laduje zadania...</p>
+      <ul class="task-list" data-task-list></ul>
+    </main>
+
+    <script type="module" src="/src/ui/app.js"></script>
+  </body>
+</html>
