@@ -1,0 +1,19 @@
+{
+  "name": "zaproponuj-cos",
+  "version": "1.0.0",
+  "description": "Minimalne CLI, ktore losuje konkretna propozycje projektowa.",
+  "type": "module",
+  "bin": {
+    "zaproponuj-cos": "./src/index.js"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "cli",
+    "ideas",
+    "javascript"
+  ],
+  "license": "MIT"
+}
