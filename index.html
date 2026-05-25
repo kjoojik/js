@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Panel agentow</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <aside class="sidebar" aria-label="Lewy panel agentow">
+        <div class="sidebar__header">
+          <p class="eyebrow">Workspace</p>
+          <h1>Agenci</h1>
+        </div>
+        <nav>
+          <ul id="agent-list" class="agent-list" aria-label="Lista agentow"></ul>
+        </nav>
+      </aside>
+
+      <section class="workspace" aria-labelledby="workspace-title">
+        <p class="eyebrow">Podglad</p>
+        <h2 id="workspace-title">Wybierz agenta z lewego panelu</h2>
+        <p>
+          Lewy panel boczny pokazuje teraz trzech dodatkowych agentow obok
+          podstawowej listy.
+        </p>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
