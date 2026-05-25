@@ -22,7 +22,8 @@ dzialania potrzebny jest numer skonfigurowany w WhatsApp Business Platform.
 
 ```bash
 npm install
-cp .env.example .env
+npm run setup
+npm run doctor
 npm start
 ```
 
@@ -30,10 +31,14 @@ Serwer domyslnie startuje na porcie `3000`.
 
 ## Konfiguracja
 
-Wypelnij `.env`:
+Komenda `npm run setup` tworzy lokalny plik `.env`, generuje losowy
+`WHATSAPP_VERIFY_TOKEN` i ustawia `DRY_RUN=true`, zeby przypadkiem nie wyslac
+wiadomosci podczas pierwszego uruchomienia.
+
+Potem uzupelnij `.env`:
 
 ```bash
-WHATSAPP_VERIFY_TOKEN=losowy-token-do-weryfikacji-webhooka
+WHATSAPP_VERIFY_TOKEN=losowy-token-do-weryfikacji-webhooka # generowany przez npm run setup
 WHATSAPP_ACCESS_TOKEN=token-z-meta
 WHATSAPP_PHONE_NUMBER_ID=id-numeru-z-meta
 WHATSAPP_APP_SECRET=sekret-aplikacji-meta
@@ -44,6 +49,28 @@ AUTO_REPLY_ALLOWLIST=48123456789,48987654321
 
 Jesli `AUTO_REPLY_ALLOWLIST` jest puste, agent moze odpowiadac kazdemu
 nadawcy. Bezpieczniej jest zaczac od allowlisty.
+
+Sprawdz konfiguracje:
+
+```bash
+npm run doctor
+```
+
+`doctor` wypisze brakujace wartosci, placeholdery i ostrzezenia
+bezpieczenstwa.
+
+### Skad wziac wartosci
+
+- `WHATSAPP_ACCESS_TOKEN` - Meta for Developers -> Twoja aplikacja -> WhatsApp
+  -> API Setup. Na start moze byc tymczasowy access token; produkcyjnie uzyj
+  stalego tokenu system usera z odpowiednimi uprawnieniami.
+- `WHATSAPP_PHONE_NUMBER_ID` - Meta for Developers -> WhatsApp -> API Setup,
+  pole Phone number ID przy skonfigurowanym numerze.
+- `WHATSAPP_APP_SECRET` - Meta for Developers -> App settings -> Basic -> App
+  secret. Ta wartosc pozwala sprawdzac podpis webhookow.
+- `OPENAI_API_KEY` - panel OpenAI -> API keys.
+- `AUTO_REPLY_ALLOWLIST` - numery w formacie miedzynarodowym bez plusa,
+  oddzielone przecinkami, np. `48123456789,48987654321`.
 
 ## Podpiecie WhatsApp Cloud API
 
@@ -56,6 +83,7 @@ nadawcy. Bezpieczniej jest zaczac od allowlisty.
    - verify token: wartosc `WHATSAPP_VERIFY_TOKEN`
 5. Zasubskrybuj zdarzenia `messages`.
 6. Ustaw `WHATSAPP_ACCESS_TOKEN` oraz `WHATSAPP_PHONE_NUMBER_ID`.
+7. Po testach ustaw `DRY_RUN=false` i uruchom ponownie serwer.
 
 ## Bezpieczenstwo
 

@@ -5,6 +5,8 @@
   "type": "module",
   "main": "src/index.js",
   "scripts": {
+    "setup": "node scripts/setup-env.js",
+    "doctor": "node scripts/check-config.js",
     "start": "node src/index.js",
     "test": "node --test"
   },

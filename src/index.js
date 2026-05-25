@@ -1,15 +1,28 @@
-import { getMissingRuntimeConfig, loadConfig } from "./config.js";
+import { getConfigIssues, loadConfig } from "./config.js";
 import { createApp } from "./server.js";
 
 const config = loadConfig();
-const missing = getMissingRuntimeConfig(config);
+const issues = getConfigIssues(config);
 
-if (missing.length && !config.dryRun) {
+if ((issues.missing.length || issues.placeholders.length) && !config.dryRun) {
   console.warn(
-    `Missing environment variables: ${missing.join(
-      ", ",
-    )}. The server will start, but webhook processing may fail until they are set.`,
+    [
+      "Runtime configuration is incomplete.",
+      issues.missing.length
+        ? `Missing: ${issues.missing.join(", ")}.`
+        : "",
+      issues.placeholders.length
+        ? `Replace placeholders: ${issues.placeholders.join(", ")}.`
+        : "",
+      "The server will start, but webhook processing may fail until they are fixed.",
+    ]
+      .filter(Boolean)
+      .join(" "),
   );
+}
+
+for (const warning of issues.warnings) {
+  console.warn(`Configuration warning: ${warning}`);
 }
 
 const app = createApp({ config });
