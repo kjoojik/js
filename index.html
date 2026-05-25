@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Generator propozycji</title>
+    <link rel="stylesheet" href="styles.css">
+  </head>
+  <body>
+    <main class="app" aria-labelledby="app-title">
+      <section class="hero">
+        <p class="eyebrow">Mały projekt w czystym JavaScripcie</p>
+        <h1 id="app-title">Generator propozycji</h1>
+        <p class="intro">
+          Kliknij przycisk, gdy potrzebujesz szybkiego pomysłu na mini projekt,
+          usprawnienie albo ćwiczenie programistyczne.
+        </p>
+      </section>
+
+      <section class="card" aria-live="polite">
+        <p class="label">Propozycja</p>
+        <h2 id="idea-title">Wylosuj pierwszy pomysł</h2>
+        <p id="idea-description">
+          Aplikacja wybierze jedną z krótkich propozycji i pokaże, od czego zacząć.
+        </p>
+      </section>
+
+      <div class="actions">
+        <button id="draw-idea" type="button">Zaproponuj coś</button>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
