@@ -1,0 +1,52 @@
+name: Test Agents
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    env:
+      BASE_URL: ${{ vars.TEST_BASE_URL }}
+      TEST_AGENTS_CONFIG: test-agents.config.example.json
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Typecheck
+        run: npm run typecheck
+
+      - name: List available agents
+        run: npm run agents:list
+
+      - name: Install Playwright browser
+        if: env.BASE_URL != ''
+        run: npx playwright install --with-deps chromium
+
+      - name: Run test agents
+        if: env.BASE_URL != ''
+        run: npm run agents:ci
+
+      - name: Explain skipped agent run
+        if: env.BASE_URL == ''
+        run: echo "Set the TEST_BASE_URL repository variable to run browser agents in CI."
+
+      - name: Upload reports
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: test-agent-reports
+          path: reports/
+          if-no-files-found: ignore

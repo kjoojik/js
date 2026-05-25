@@ -1,0 +1,117 @@
+{
+  "app": {
+    "name": "Example App",
+    "baseUrl": ""
+  },
+  "agents": {
+    "e2e-critical-path": { "enabled": true },
+    "edge-cases": { "enabled": true },
+    "visual-ui": { "enabled": true },
+    "api-backend": { "enabled": true },
+    "accessibility": { "enabled": true },
+    "security-smoke": { "enabled": true },
+    "performance-smoke": { "enabled": true }
+  },
+  "accounts": {
+    "standard": {
+      "email": "test-user@example.com",
+      "password": "change-me"
+    }
+  },
+  "flows": [
+    {
+      "name": "guest can open homepage",
+      "description": "Minimal smoke path for a public landing page.",
+      "steps": [
+        { "action": "goto", "path": "/" },
+        { "action": "expectTitle", "text": ".+" }
+      ]
+    },
+    {
+      "name": "standard user login",
+      "persona": "standard",
+      "steps": [
+        { "action": "goto", "path": "/login" },
+        { "action": "fill", "selector": "input[name='email']", "value": "{{accounts.standard.email}}" },
+        { "action": "fill", "selector": "input[name='password']", "value": "{{accounts.standard.password}}" },
+        { "action": "click", "selector": "button[type='submit']" },
+        { "action": "expectURL", "value": ".*(dashboard|account|app).*" }
+      ]
+    }
+  ],
+  "edgeCases": {
+    "forms": [
+      {
+        "name": "login requires credentials",
+        "path": "/login",
+        "submitSelector": "button[type='submit']",
+        "expectedErrorSelector": "[role='alert'], .error, [data-testid='error-message']"
+      }
+    ],
+    "routes": [
+      {
+        "name": "missing page returns not found",
+        "path": "/definitely-missing-test-agent-page",
+        "expectedStatus": [404]
+      }
+    ]
+  },
+  "visual": {
+    "compareSnapshots": false,
+    "threshold": 0.02,
+    "pages": [
+      { "name": "home", "path": "/" },
+      { "name": "login", "path": "/login" }
+    ],
+    "viewports": [
+      { "name": "desktop", "width": 1440, "height": 900 },
+      { "name": "tablet", "width": 768, "height": 1024 },
+      { "name": "mobile", "width": 390, "height": 844 }
+    ]
+  },
+  "api": {
+    "endpoints": [
+      {
+        "name": "health",
+        "method": "GET",
+        "path": "/api/health",
+        "expectedStatus": [200]
+      }
+    ]
+  },
+  "accessibility": {
+    "pages": [
+      { "name": "home", "path": "/" },
+      { "name": "login", "path": "/login" }
+    ]
+  },
+  "security": {
+    "protectedRoutes": [
+      {
+        "name": "account requires authentication",
+        "path": "/account",
+        "expectedStatus": [302, 401, 403]
+      }
+    ],
+    "xssProbes": [
+      {
+        "name": "search query is escaped",
+        "pathTemplate": "/search?q={{payload}}",
+        "payloads": [
+          "<script>alert('xss')</script>",
+          "\"><img src=x onerror=alert('xss')>"
+        ]
+      }
+    ]
+  },
+  "performance": {
+    "pages": [
+      {
+        "name": "home",
+        "path": "/",
+        "maxLoadMs": 3000,
+        "maxTransferBytes": 1500000
+      }
+    ]
+  }
+}
