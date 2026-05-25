@@ -24,8 +24,10 @@ test.describe('Security Smoke Agent @agent:security-smoke', () => {
   }
 
   for (const probe of config.security.xssProbes) {
-    for (const payload of probe.payloads) {
-      test(`reflected XSS smoke: ${probe.name}`, async ({ page }, testInfo) => {
+    for (const [payloadIndex, payload] of probe.payloads.entries()) {
+      test(`reflected XSS smoke: ${probe.name} payload ${payloadIndex + 1}`, async ({
+        page
+      }, testInfo) => {
         const dialogMessages: string[] = [];
         page.on('dialog', async (dialog) => {
           dialogMessages.push(dialog.message());

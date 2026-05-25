@@ -1,4 +1,4 @@
-import AxeBuilder from '@axe-core/playwright';
+import { AxeBuilder } from '@axe-core/playwright';
 import { loadAgentConfig } from '../support/config';
 import { expect, skipIfAgentUnavailable, test } from '../support/agentTest';
 
