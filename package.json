@@ -1,0 +1,17 @@
+{
+  "name": "js-proposal-generator",
+  "version": "0.1.0",
+  "description": "A tiny dependency-free JavaScript CLI that proposes project ideas.",
+  "type": "module",
+  "bin": {
+    "propose": "./src/cli.js"
+  },
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
