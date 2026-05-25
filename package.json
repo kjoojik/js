@@ -1,0 +1,27 @@
+{
+  "name": "whatsapp-agent",
+  "version": "1.0.0",
+  "description": "WhatsApp Cloud API auto-reply agent with OpenAI.",
+  "type": "module",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "test": "node --test"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kjoojik/js.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/kjoojik/js/issues"
+  },
+  "homepage": "https://github.com/kjoojik/js#readme",
+  "dependencies": {
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "openai": "^6.39.0"
+  }
+}
