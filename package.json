@@ -1,0 +1,21 @@
+{
+  "name": "propozycja",
+  "version": "1.0.0",
+  "description": "Prosty generator praktycznych propozycji z linii polecen.",
+  "type": "module",
+  "bin": {
+    "propozycja": "./bin/propose.js"
+  },
+  "scripts": {
+    "start": "node ./bin/propose.js",
+    "test": "node --test"
+  },
+  "keywords": [
+    "cli",
+    "ideas",
+    "polish",
+    "proposal"
+  ],
+  "author": "",
+  "license": "MIT"
+}
