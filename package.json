@@ -1,0 +1,17 @@
+{
+  "name": "proposal-cli",
+  "version": "1.0.0",
+  "description": "A tiny dependency-free CLI that suggests practical project ideas.",
+  "type": "module",
+  "bin": {
+    "proposal": "./src/proposal.js"
+  },
+  "scripts": {
+    "start": "node src/proposal.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "MIT"
+}
