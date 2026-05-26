@@ -1,0 +1,17 @@
+{
+  "name": "js",
+  "version": "0.1.0",
+  "description": "A tiny Polish proposal generator.",
+  "type": "module",
+  "bin": {
+    "zaproponuj": "./bin/propose.js"
+  },
+  "scripts": {
+    "start": "node ./bin/propose.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
